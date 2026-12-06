@@ -14,4 +14,4 @@ if [[ ! -x "$VENV_PYTHON" ]]; then
   exit 1
 fi
 
-exec "$VENV_PYTHON" -m src.ekstraksi_gambar.app.classifier --predict "$1"
+exec "$VENV_PYTHON" "$PROJECT_ROOT/src/tugas-9/app/classifier.py" --predict "$1"

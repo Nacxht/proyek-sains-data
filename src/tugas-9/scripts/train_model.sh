@@ -9,4 +9,4 @@ if [[ ! -x "$VENV_PYTHON" ]]; then
   exit 1
 fi
 
-exec "$VENV_PYTHON" -m src.ekstraksi_gambar.app.classifier
+exec "$VENV_PYTHON" "$PROJECT_ROOT/src/tugas-9/app/classifier.py"

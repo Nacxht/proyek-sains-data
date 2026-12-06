@@ -26,7 +26,7 @@ Pada dataset saat ini (166 foto, 7 sesi kelompok), model linear SVM terpilih men
 Jalankan dari akar repositori:
 
 ```bash
-./src/ekstraksi_gambar/scripts/train_model.sh
+./src/tugas-9/scripts/train_model.sh
 ```
 
 Artefak yang dibuat:
@@ -39,7 +39,7 @@ Artefak yang dibuat:
 ## Prediksi Foto Baru
 
 ```bash
-./src/ekstraksi_gambar/scripts/predict_image.sh path/ke/foto.jpg
+./src/tugas-9/scripts/predict_image.sh path/ke/foto.jpg
 ```
 
 Perintah menampilkan kelas prediksi beserta *decision score* setiap kelas. Foto baru sebaiknya diambil pada pencahayaan dan jarak kamera yang mendekati data latih.
@@ -49,8 +49,8 @@ Perintah menampilkan kelas prediksi beserta *decision score* setiap kelas. Foto 
 Web app FastAPI menerima gambar melalui unggah file atau foto dari kamera browser. Jalankan dari akar repositori setelah memasang dependensi:
 
 ```bash
-./src/ekstraksi_gambar/scripts/setup.sh
-./src/ekstraksi_gambar/scripts/run_web.sh
+./src/tugas-9/scripts/setup.sh
+./src/tugas-9/scripts/run_web.sh
 ```
 
 Buka `http://127.0.0.1:8000`. Kamera browser membutuhkan izin pengguna; pada perangkat seluler, akses melalui HTTPS atau `localhost` agar browser mengizinkan kamera.

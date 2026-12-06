@@ -5,7 +5,7 @@ Klasifikasi kondisi ruangan `RAPI` dan `BERANTAKAN` menggunakan fitur citra klas
 ## Struktur Direktori
 
 ```text
-ekstraksi_gambar/
+tugas-9/
 ├── app/            # Kode classifier, FastAPI, dan aset web
 ├── dataset/        # Data gambar berlabel
 ├── docs/           # Laporan klasifikasi dan panduan penggunaan
@@ -21,9 +21,9 @@ ekstraksi_gambar/
 Jalankan perintah berikut dari akar repository:
 
 ```bash
-./src/ekstraksi_gambar/scripts/setup.sh
-./src/ekstraksi_gambar/scripts/train_model.sh
-./src/ekstraksi_gambar/scripts/run_web.sh
+./src/tugas-9/scripts/setup.sh
+./src/tugas-9/scripts/train_model.sh
+./src/tugas-9/scripts/run_web.sh
 ```
 
 Buka `http://127.0.0.1:8000` setelah server berjalan. Panduan lengkap tersedia di `docs/panduan/`.

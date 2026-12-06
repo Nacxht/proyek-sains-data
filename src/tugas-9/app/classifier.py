@@ -1,8 +1,8 @@
 """Latih dan evaluasi klasifikasi kerapian ruangan dengan fitur citra klasik.
 
 Contoh:
-    python -m src.ekstraksi_gambar.app.classifier
-    python -m src.ekstraksi_gambar.app.classifier --predict path/ke/foto.jpg
+    python src/tugas-9/app/classifier.py
+    python src/tugas-9/app/classifier.py --predict path/ke/foto.jpg
 """
 
 from __future__ import annotations

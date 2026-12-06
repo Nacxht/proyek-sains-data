@@ -8,19 +8,19 @@ Panduan ini menjelaskan cara menjalankan website RapiCheck di laptop dan menghub
 2. Pastikan virtual environment dan model klasifikasi sudah tersedia. Jika model belum ada, latih terlebih dahulu:
 
    ```bash
-   ./src/ekstraksi_gambar/scripts/train_model.sh
+   ./src/tugas-9/scripts/train_model.sh
    ```
 
 3. Pasang dependensi proyek, termasuk FastAPI dan Uvicorn:
 
    ```bash
-   ./src/ekstraksi_gambar/scripts/setup.sh
+   ./src/tugas-9/scripts/setup.sh
    ```
 
 4. Jalankan server web:
 
    ```bash
-   ./src/ekstraksi_gambar/scripts/run_web.sh
+   ./src/tugas-9/scripts/run_web.sh
    ```
 
 5. Buka `http://127.0.0.1:8000` pada browser laptop.
@@ -33,11 +33,11 @@ Hasil menampilkan kelas `RAPI` atau `BERANTAKAN` serta *decision score* dari SVM
 
 Struktur web yang digunakan:
 
-- Backend FastAPI: `src/ekstraksi_gambar/app/web.py`
-- Halaman web: `src/ekstraksi_gambar/app/static/index.html`
-- JavaScript antarmuka: `src/ekstraksi_gambar/app/static/app.js`
-- CSS antarmuka: `src/ekstraksi_gambar/app/static/style.css`
-- Model: `src/ekstraksi_gambar/output/model_klasifikasi_kerapian.joblib`
+- Backend FastAPI: `src/tugas-9/app/web.py`
+- Halaman web: `src/tugas-9/app/static/index.html`
+- JavaScript antarmuka: `src/tugas-9/app/static/app.js`
+- CSS antarmuka: `src/tugas-9/app/static/style.css`
+- Model: `src/tugas-9/output/model_klasifikasi_kerapian.joblib`
 
 ## Setup dan Penggunaan ESP32-CAM
 
