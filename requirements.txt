@@ -15,3 +15,5 @@ Pillow
 xgboost
 streamlit
 streamlit-folium
+fastapi
+uvicorn
