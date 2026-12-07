@@ -20,23 +20,34 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 from PIL import Image, UnidentifiedImageError
 
-from .classifier import extract_features_from_array
+try:
+    from .classifier import extract_features_from_array
+except ImportError:  # Allows `uvicorn web:app` when run from inside app/.
+    from classifier import extract_features_from_array
 
-
-ROOT = Path(__file__).resolve().parents[1]
-MODEL_PATH = ROOT / "output" / "model_klasifikasi_kerapian.joblib"
-STATIC_DIR = Path(__file__).resolve().parent / "static"
+BASE_DIR = Path(__file__).resolve().parent
+PROJECT_ROOT = BASE_DIR.parent
+MODEL_CANDIDATES = [
+    BASE_DIR / "model" / "model_klasifikasi_kerapian.joblib",
+    BASE_DIR / "output" / "model_klasifikasi_kerapian.joblib",
+    PROJECT_ROOT / "output" / "model_klasifikasi_kerapian.joblib",
+]
+MODEL_PATH = next((path for path in MODEL_CANDIDATES if path.exists()), MODEL_CANDIDATES[0])
+STATIC_DIR = BASE_DIR / "static"
 MAX_IMAGE_BYTES = 10 * 1024 * 1024
 ESP32_DEFAULT_URL = "http://192.168.4.1"
 ESP32_DISCOVERY_PORT = 4210
 
 if not MODEL_PATH.exists():
-    raise RuntimeError(f"Model tidak ditemukan: {MODEL_PATH}. Jalankan classifier.py terlebih dahulu.")
+    raise RuntimeError(
+        f"Model tidak ditemukan. Letakkan model di {MODEL_CANDIDATES[0]} "
+        "atau jalankan classifier.py untuk melatih model."
+    )
 
 artifact = joblib.load(MODEL_PATH)
 model = artifact["model"]
 
-app = FastAPI(title="RapiCheck", version="1.0.0")
+app = FastAPI(title="TidyCam", version="1.0.0")
 app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
 
 

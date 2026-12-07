@@ -15,9 +15,7 @@ from pathlib import Path
 
 import joblib
 import numpy as np
-import pandas as pd
 from PIL import Image
-from sklearn.base import clone
 from sklearn.metrics import accuracy_score, classification_report, confusion_matrix, f1_score
 from sklearn.model_selection import StratifiedGroupKFold, cross_val_predict
 from sklearn.pipeline import Pipeline
@@ -84,7 +82,9 @@ def extract_features_from_array(image: np.ndarray) -> np.ndarray:
     return np.concatenate((color_features(resized), texture_features(resized)))
 
 
-def collect_dataset(dataset_dir: Path) -> tuple[np.ndarray, np.ndarray, np.ndarray, pd.DataFrame]:
+def collect_dataset(dataset_dir: Path) -> tuple[np.ndarray, np.ndarray, np.ndarray, "pd.DataFrame"]:
+    import pandas as pd
+
     rows: list[dict[str, str]] = []
     features: list[np.ndarray] = []
     for label in CLASS_NAMES:
