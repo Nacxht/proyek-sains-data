@@ -66,4 +66,4 @@ Endpoint berikut sudah tersedia pada firmware universal ESP32 dan hanya dipanggi
 | `GET /led?state=rapi` | Mematikan indikator untuk hasil rapi. |
 | UDP `4210` | Menemukan ESP32 secara otomatis dengan pesan `SHOESENSE_DISCOVER`. |
 
-Integrasi ini bersifat *pull mode*: laptop meminta foto hanya saat tombol ditekan. ESP32 tidak mengirim video terus-menerus dan tidak menyimpan model klasifikasi.
+Integrasi ini bersifat *pull mode*: laptop meminta foto saat tombol ditekan atau secara berkala ketika pengguna mengaktifkan streaming. Streaming bukan video kontinu dari ESP32; aplikasi meminta satu foto baru, menunggu prediksi selesai, lalu menunggu interval 3, 5, atau 10 detik sebelum request berikutnya. ESP32 tidak mengirim video terus-menerus dan tidak menyimpan model klasifikasi.

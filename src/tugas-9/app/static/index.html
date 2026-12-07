@@ -34,6 +34,17 @@
             <button id="start-camera" class="secondary" type="button">Nyalakan Kamera</button>
             <button id="capture-camera" class="secondary" type="button" disabled>Ambil Foto</button>
           </div>
+          <div class="stream-controls">
+            <label class="stream-interval" for="camera-stream-interval">Interval
+              <select id="camera-stream-interval">
+                <option value="3000">3 detik</option>
+                <option value="5000" selected>5 detik</option>
+                <option value="10000">10 detik</option>
+              </select>
+            </label>
+            <button id="toggle-camera-stream" class="secondary" type="button" disabled>Mulai Streaming</button>
+          </div>
+          <p class="hint">Streaming mengambil frame kamera baru pada setiap interval dan menganalisisnya secara lokal.</p>
         </div>
         <div id="esp32-pane" class="source-pane">
           <label class="field-label" for="esp32-url">Alamat ESP32-CAM</label>
@@ -43,7 +54,17 @@
             <button id="discover-esp32" class="secondary" type="button">Cari Otomatis</button>
             <button id="capture-esp32" class="primary compact" type="button">Ambil Foto & Analisis</button>
           </div>
-          <p class="hint">LED ESP32 menyala saat hasilnya BERANTAKAN dan mati saat hasilnya RAPI.</p>
+          <div class="stream-controls">
+            <label class="stream-interval" for="stream-interval">Interval
+              <select id="stream-interval">
+                <option value="3000">3 detik</option>
+                <option value="5000" selected>5 detik</option>
+                <option value="10000">10 detik</option>
+              </select>
+            </label>
+            <button id="toggle-esp32-stream" class="secondary" type="button">Mulai Streaming</button>
+          </div>
+          <p class="hint">Streaming mengambil satu foto baru pada setiap interval. LED ESP32 menyala saat hasilnya BERANTAKAN dan mati saat hasilnya RAPI.</p>
         </div>
         <canvas id="canvas" hidden></canvas>
         <img id="preview" alt="Pratinjau gambar yang akan diklasifikasi">

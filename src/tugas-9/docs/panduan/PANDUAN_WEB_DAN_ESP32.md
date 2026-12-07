@@ -26,7 +26,7 @@ Panduan ini menjelaskan cara menjalankan website RapiCheck di laptop dan menghub
 5. Buka `http://127.0.0.1:8000` pada browser laptop.
 6. Gunakan salah satu sumber gambar berikut:
    - **Unggah Foto**: pilih file JPG atau PNG dengan ukuran maksimum 10 MB, lalu klik **Analisis Ruangan**.
-   - **Kamera**: pilih tab **Kamera**, klik **Nyalakan Kamera**, izinkan akses kamera pada browser, ambil foto, lalu klik **Analisis Ruangan**.
+   - **Kamera**: pilih tab **Kamera**, klik **Nyalakan Kamera**, izinkan akses kamera pada browser, ambil foto, lalu klik **Analisis Ruangan**. Untuk pemantauan berkala, pilih interval dan tekan **Mulai Streaming**. Setiap frame baru diprediksi secara berurutan; tekan **Hentikan Streaming** atau pindah tab untuk menghentikannya.
    - **ESP32-CAM**: pilih tab **ESP32-CAM** dan ikuti bagian kedua panduan ini.
 
 Hasil menampilkan kelas `RAPI` atau `BERANTAKAN` serta *decision score* dari SVM. Nilai ini menunjukkan kecenderungan model, bukan probabilitas pasti. Untuk menghentikan server, tekan `Ctrl+C` pada terminal.
@@ -53,8 +53,9 @@ Struktur web yang digunakan:
 6. Gunakan salah satu cara koneksi berikut:
    - Klik **Cari Otomatis**. Aplikasi mengirim discovery UDP `SHOESENSE_DISCOVER` ke port `4210`, lalu mencoba alamat default dan hostname perangkat jika discovery tidak membalas.
    - Masukkan alamat ESP32 secara manual. Gunakan `http://192.168.4.1` saat laptop memakai hotspot ESP32. Jika ESP32 telah terhubung ke Wi-Fi kelas yang sama, gunakan IP yang tampil pada halaman ESP32 atau `http://shoesense-cam.local`.
-7. Klik **Ambil Foto & Analisis**. Backend FastAPI mengambil JPEG dari `GET /capture`, mengirimkannya ke model lokal, dan menampilkan foto serta hasil prediksi pada website.
-8. Indikator fisik akan diatur otomatis:
+7. Klik **Ambil Foto & Analisis** untuk satu kali prediksi. Backend FastAPI mengambil JPEG dari `GET /capture`, mengirimkannya ke model lokal, dan menampilkan foto serta hasil prediksi pada website.
+8. Untuk pemantauan berkala, pilih interval 3, 5, atau 10 detik lalu tekan **Mulai Streaming**. Website mengambil dan menganalisis satu foto pada tiap interval secara berurutan. Tekan **Hentikan Streaming** atau pindah tab untuk menghentikannya. Streaming otomatis berhenti jika ESP32 tidak dapat dihubungi agar perangkat tidak menerima request berulang yang gagal.
+9. Indikator fisik akan diatur otomatis pada setiap hasil:
    - Hasil `BERANTAKAN`: aplikasi memanggil `GET /led?state=berantakan`; LED peringatan menyala dan buzzer akan berbunyi jika tersedia.
    - Hasil `RAPI`: aplikasi memanggil `GET /led?state=rapi`; LED peringatan dimatikan.
 
