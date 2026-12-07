@@ -1,6 +1,6 @@
-# Panduan Web Static dan ESP32-CAM RapiCheck
+# Panduan Web Static dan ESP32-CAM TidyCam
 
-Panduan ini menjelaskan cara menjalankan website RapiCheck di laptop dan menghubungkannya dengan ESP32-CAM. Model klasifikasi berjalan lokal di laptop melalui FastAPI; ESP32 hanya berperan sebagai kamera Wi-Fi dan indikator LED.
+Panduan ini menjelaskan cara menjalankan website TidyCam di laptop dan menghubungkannya dengan ESP32-CAM. Model klasifikasi berjalan lokal di laptop melalui FastAPI; ESP32 hanya berperan sebagai kamera Wi-Fi dan indikator LED.
 
 ## Setup dan Penggunaan Web Static
 
@@ -48,7 +48,7 @@ Struktur web yang digunakan:
    - SSID: `ShoeSense-CAM`
    - Password: `shoesense`
 3. Pastikan kamera dapat diakses dengan membuka `http://192.168.4.1/capture` pada browser. Jika foto muncul, ESP32 siap digunakan.
-4. Jalankan web RapiCheck dari laptop sesuai bagian pertama, lalu buka `http://127.0.0.1:8000`.
+4. Jalankan web TidyCam dari laptop sesuai bagian pertama, lalu buka `http://127.0.0.1:8000`.
 5. Pilih tab **ESP32-CAM**.
 6. Gunakan salah satu cara koneksi berikut:
    - Klik **Cari Otomatis**. Aplikasi mengirim discovery UDP `SHOESENSE_DISCOVER` ke port `4210`, lalu mencoba alamat default dan hostname perangkat jika discovery tidak membalas.

@@ -1,8 +1,8 @@
-# Cara Kerja ESP32-CAM dengan Web RapiCheck
+# Cara Kerja ESP32-CAM dengan Web TidyCam
 
 ## Gambaran Arsitektur
 
-Sistem RapiCheck dibagi menjadi tiga komponen. ESP32-CAM bertugas mengambil foto dan menyalakan atau mematikan indikator LED. Aplikasi FastAPI di laptop bertugas menerima permintaan dari browser, mengambil foto dari ESP32, menjalankan model klasifikasi, lalu mengirim perintah LED kembali ke ESP32. Browser hanya menampilkan antarmuka dan hasil prediksi.
+Sistem TidyCam dibagi menjadi tiga komponen. ESP32-CAM bertugas mengambil foto dan menyalakan atau mematikan indikator LED. Aplikasi FastAPI di laptop bertugas menerima permintaan dari browser, mengambil foto dari ESP32, menjalankan model klasifikasi, lalu mengirim perintah LED kembali ke ESP32. Browser hanya menampilkan antarmuka dan hasil prediksi.
 
 ```text
 Browser
@@ -58,7 +58,7 @@ Jika pengiriman perintah LED gagal, hasil prediksi tetap ditampilkan karena pros
 
 Endpoint berikut sudah tersedia pada firmware universal ESP32 dan hanya dipanggil oleh aplikasi laptop:
 
-| Endpoint ESP32 | Fungsi pada RapiCheck |
+| Endpoint ESP32 | Fungsi pada TidyCam |
 |---|---|
 | `GET /status` | Memastikan kamera siap dan perangkat benar-benar ShoeSense ESP32-CAM. |
 | `GET /capture` | Mengambil satu foto JPEG untuk diklasifikasikan. |

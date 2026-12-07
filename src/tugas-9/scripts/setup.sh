@@ -9,4 +9,4 @@ if [[ ! -x "$VENV_PYTHON" ]]; then
 fi
 
 "$VENV_PYTHON" -m pip install -r "$PROJECT_ROOT/requirements.txt"
-echo "Dependensi RapiCheck siap digunakan."
+echo "Dependensi TidyCam siap digunakan."

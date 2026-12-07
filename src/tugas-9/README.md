@@ -1,4 +1,4 @@
-# Ekstraksi Gambar RapiCheck
+# Ekstraksi Gambar TidyCam
 
 Klasifikasi kondisi ruangan `RAPI` dan `BERANTAKAN` menggunakan fitur citra klasik serta SVM. Aplikasi web FastAPI dapat menerima unggahan gambar, kamera browser, atau foto dari ESP32-CAM tanpa mengubah firmware perangkat.
 
